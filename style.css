@@ -1,0 +1,203 @@
+/* Таблиця стилів для лабораторної роботи №3 (варіант 7) */
+
+:root {
+    --primary: #1b3a63;
+    --primary-dark: #122845;
+    --accent: #f2b705;
+    --accent-soft: #fff3c4;
+    --bg-page: #f3f5f8;
+    --bg-card: #ffffff;
+    --text-main: #22303f;
+    --text-muted: #526375;
+    --border-color: #d4dde8;
+    --error-bg: #fdf1f1;
+    --error-border: #d9534f;
+    --error-text: #8c2320;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.container {
+    width: 92%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.page-header {
+    padding: 20px 0 14px;
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.lab-label {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.page-header h1 {
+    margin: 4px 0 6px;
+    font-size: 1.7rem;
+    line-height: 1.25;
+    color: var(--primary-dark);
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.96rem;
+}
+
+#content {
+    padding: 22px 0 32px;
+}
+
+.card {
+    padding: 20px 24px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.card h2 {
+    margin: 0 0 14px;
+    font-size: 1.25rem;
+    color: var(--primary-dark);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+.display-group {
+    margin-bottom: 12px;
+}
+
+.display-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.88rem;
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.display-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #f8fafd;
+    font-family: Consolas, "Courier New", monospace;
+    text-align: right;
+    color: var(--primary-dark);
+}
+
+.display-expression {
+    font-size: 1.2rem;
+}
+
+.display-result {
+    font-size: 1.45rem;
+    font-weight: bold;
+    background-color: #eef4fc;
+    border-color: #b7c8e0;
+}
+
+.alert-error {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left-width: 4px;
+    border-radius: 5px;
+    color: var(--error-text);
+    font-size: 0.92rem;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.key {
+    padding: 13px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: #f8fafd;
+    color: var(--primary-dark);
+    font-size: 1.18rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.key:hover {
+    background-color: #e6eef8;
+}
+
+.key:active {
+    transform: scale(0.97);
+}
+
+.key:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.key-op {
+    background-color: #e4edf9;
+    color: var(--primary);
+    border-color: #b8cbe4;
+}
+
+.key-op:hover {
+    background-color: #d2e1f5;
+}
+
+.key-action {
+    background-color: var(--accent-soft);
+    border-color: #e0b43c;
+    color: #543d00;
+}
+
+.key-action:hover {
+    background-color: var(--accent);
+}
+
+.key-equals {
+    grid-column: span 4;
+    background-color: var(--primary);
+    border-color: var(--primary-dark);
+    color: #ffffff;
+    font-size: 1.25rem;
+}
+
+.key-equals:hover {
+    background-color: var(--primary-dark);
+}
+
+@media (max-width: 520px) {
+    .page-header h1 {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 16px 14px;
+    }
+
+    .key {
+        padding: 11px 8px;
+        font-size: 1.08rem;
+    }
+}

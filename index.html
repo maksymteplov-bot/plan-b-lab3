@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор - Лабораторна робота №3</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="container">
+            <p class="lab-label">Лабораторна робота №3 &middot; Варіант 7</p>
+            <h1>Калькулятор</h1>
+            <p class="subtitle">
+                Формуйте арифметичний вираз за допомогою кнопок на сторінці та отримуйте результат обчислення.
+            </p>
+        </div>
+    </header>
+
+    <main id="content" class="container">
+        <section class="card calc-card" aria-labelledby="calc-heading">
+            <h2 id="calc-heading">Обчислення виразу</h2>
+
+            <div class="display-group">
+                <label for="expression-field">Вираз, що обчислюється</label>
+                <input
+                    type="text"
+                    id="expression-field"
+                    class="display-input display-expression"
+                    readonly
+                    placeholder="0"
+                    aria-label="Поле для виразу, що обчислюється"
+                >
+            </div>
+
+            <div class="display-group">
+                <label for="result-field">Результат</label>
+                <input
+                    type="text"
+                    id="result-field"
+                    class="display-input display-result"
+                    readonly
+                    placeholder="-"
+                    aria-label="Поле для виведення результату"
+                >
+            </div>
+
+            <div id="calc-error" class="alert alert-error" role="alert" hidden></div>
+
+            <div id="keypad" class="keypad" role="group" aria-label="Кнопки калькулятора">
+                <button type="button" class="key key-action" data-action="clear" title="Очистити все">C</button>
+                <button type="button" class="key key-action" data-action="backspace" title="Видалити останній символ">&#9003;</button>
+                <button type="button" class="key key-op" data-value="&#8730;(" title="Квадратний корінь">&radic;</button>
+                <button type="button" class="key key-op" data-value="/" title="Ділення">&divide;</button>
+
+                <button type="button" class="key" data-value="7">7</button>
+                <button type="button" class="key" data-value="8">8</button>
+                <button type="button" class="key" data-value="9">9</button>
+                <button type="button" class="key key-op" data-value="*" title="Множення">&times;</button>
+
+                <button type="button" class="key" data-value="4">4</button>
+                <button type="button" class="key" data-value="5">5</button>
+                <button type="button" class="key" data-value="6">6</button>
+                <button type="button" class="key key-op" data-value="-" title="Віднімання">&minus;</button>
+
+                <button type="button" class="key" data-value="1">1</button>
+                <button type="button" class="key" data-value="2">2</button>
+                <button type="button" class="key" data-value="3">3</button>
+                <button type="button" class="key key-op" data-value="+" title="Додавання">+</button>
+
+                <button type="button" class="key" data-value="(">(</button>
+                <button type="button" class="key" data-value="0">0</button>
+                <button type="button" class="key" data-value=")">)</button>
+                <button type="button" class="key" data-value=".">.</button>
+
+                <button type="button" class="key key-equals" data-action="equals" title="Обчислити">=</button>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
