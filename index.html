@@ -3,80 +3,110 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор - Лабораторна робота №3</title>
+    <title>Аналіз успішності студентів - Лабораторна робота №3 (Варіант 5)</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="page-header">
-        <div class="container">
-            <p class="lab-label">Лабораторна робота №3 &middot; Варіант 7</p>
-            <h1>Калькулятор</h1>
-            <p class="subtitle">
-                Формуйте арифметичний вираз за допомогою кнопок на сторінці та отримуйте результат обчислення.
-            </p>
-        </div>
-    </header>
+    <main class="container">
+        <header class="page-head">
+            <h1>Аналіз успішності студентів</h1>
+            <p class="subtitle">Лабораторна робота №3 (Варіант 5) - Облік оцінок за 5 дисциплін</p>
+        </header>
 
-    <main id="content" class="container">
-        <section class="card calc-card" aria-labelledby="calc-heading">
-            <h2 id="calc-heading">Обчислення виразу</h2>
+        <section class="card">
+            <h2>Додавання студента</h2>
+            <form id="student-form" novalidate>
+                <div class="row-surname">
+                    <label for="surname">Прізвище студента:</label>
+                    <input type="text" id="surname" name="surname" placeholder="Наприклад, Коваленко" required>
+                </div>
 
-            <div class="display-group">
-                <label for="expression-field">Вираз, що обчислюється</label>
-                <input
-                    type="text"
-                    id="expression-field"
-                    class="display-input display-expression"
-                    readonly
-                    placeholder="0"
-                    aria-label="Поле для виразу, що обчислюється"
-                >
+                <fieldset class="grades-box">
+                    <legend>Оцінки за дисципліни (від 2 до 5)</legend>
+                    <div class="grades-grid">
+                        <div class="grade-field">
+                            <label for="g1">Веб-технології</label>
+                            <input type="number" id="g1" min="2" max="5" step="1" value="5" required>
+                        </div>
+                        <div class="grade-field">
+                            <label for="g2">Бази даних</label>
+                            <input type="number" id="g2" min="2" max="5" step="1" value="5" required>
+                        </div>
+                        <div class="grade-field">
+                            <label for="g3">Алгоритми</label>
+                            <input type="number" id="g3" min="2" max="5" step="1" value="4" required>
+                        </div>
+                        <div class="grade-field">
+                            <label for="g4">Операційні системи</label>
+                            <input type="number" id="g4" min="2" max="5" step="1" value="5" required>
+                        </div>
+                        <div class="grade-field">
+                            <label for="g5">Мережі</label>
+                            <input type="number" id="g5" min="2" max="5" step="1" value="4" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <p id="form-error" class="error-msg" role="alert" aria-live="polite"></p>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">Врахувати студента</button>
+                    <button type="button" id="btn-random" class="btn btn-secondary">Випадкові оцінки</button>
+                    <button type="button" id="btn-summary" class="btn btn-accent">Показати зведення</button>
+                    <button type="button" id="btn-reset" class="btn btn-ghost">Очистити список</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="summary-section" class="card">
+            <h2>Зведення за категоріями <span id="total-badge" class="badge">Усього: 0</span></h2>
+            <div class="stats-grid">
+                <div class="stat-box stat-excellent">
+                    <span class="stat-label">Відмінники (усі 5)</span>
+                    <strong id="cnt-excellent" class="stat-value">0</strong>
+                </div>
+                <div class="stat-box stat-good">
+                    <span class="stat-label">Хорошисти (4 і 5)</span>
+                    <strong id="cnt-good" class="stat-value">0</strong>
+                </div>
+                <div class="stat-box stat-satisfactory">
+                    <span class="stat-label">Задовільно (є 3, без 2)</span>
+                    <strong id="cnt-satisfactory" class="stat-value">0</strong>
+                </div>
+                <div class="stat-box stat-failing">
+                    <span class="stat-label">Неуспішні (є 2)</span>
+                    <strong id="cnt-failing" class="stat-value">0</strong>
+                </div>
             </div>
 
-            <div class="display-group">
-                <label for="result-field">Результат</label>
-                <input
-                    type="text"
-                    id="result-field"
-                    class="display-input display-result"
-                    readonly
-                    placeholder="-"
-                    aria-label="Поле для виведення результату"
-                >
+            <div class="failing-box">
+                <h3>Прізвища неуспішних студентів:</h3>
+                <p id="failing-list" class="failing-names">Неуспішних студентів немає.</p>
             </div>
+        </section>
 
-            <div id="calc-error" class="alert alert-error" role="alert" hidden></div>
-
-            <div id="keypad" class="keypad" role="group" aria-label="Кнопки калькулятора">
-                <button type="button" class="key key-action" data-action="clear" title="Очистити все">C</button>
-                <button type="button" class="key key-action" data-action="backspace" title="Видалити останній символ">&#9003;</button>
-                <button type="button" class="key key-op" data-value="&#8730;(" title="Квадратний корінь">&radic;</button>
-                <button type="button" class="key key-op" data-value="/" title="Ділення">&divide;</button>
-
-                <button type="button" class="key" data-value="7">7</button>
-                <button type="button" class="key" data-value="8">8</button>
-                <button type="button" class="key" data-value="9">9</button>
-                <button type="button" class="key key-op" data-value="*" title="Множення">&times;</button>
-
-                <button type="button" class="key" data-value="4">4</button>
-                <button type="button" class="key" data-value="5">5</button>
-                <button type="button" class="key" data-value="6">6</button>
-                <button type="button" class="key key-op" data-value="-" title="Віднімання">&minus;</button>
-
-                <button type="button" class="key" data-value="1">1</button>
-                <button type="button" class="key" data-value="2">2</button>
-                <button type="button" class="key" data-value="3">3</button>
-                <button type="button" class="key key-op" data-value="+" title="Додавання">+</button>
-
-                <button type="button" class="key" data-value="(">(</button>
-                <button type="button" class="key" data-value="0">0</button>
-                <button type="button" class="key" data-value=")">)</button>
-                <button type="button" class="key" data-value=".">.</button>
-
-                <button type="button" class="key key-equals" data-action="equals" title="Обчислити">=</button>
+        <section class="card">
+            <h2>Внесені студенти</h2>
+            <div class="table-wrap">
+                <table class="students-table">
+                    <thead>
+                        <tr>
+                            <th>№</th>
+                            <th>Прізвище</th>
+                            <th>Оцінки</th>
+                            <th>Категорія</th>
+                        </tr>
+                    </thead>
+                    <tbody id="students-tbody">
+                        <tr class="empty-row">
+                            <td colspan="4">Список порожній. Додайте першого студента через форму вище.</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </section>
     </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
